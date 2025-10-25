@@ -8,16 +8,18 @@ const URL = require("../models/url");
 // Thois function will call in routes folder
 async function handelGenerateNewShortURL(req, res) {
     const body = req.body;//???????????????????????????????????????????
-    if (!body.URL) return res.status(400).json({ error: 'url is required' });
+    if (!body.url) return res.status(400).json({ error: 'url is required' });
     const shortID = shortid();//
     // dataBase e new URL create
     await URL.create({
         shortId: shortID,
-        redirectURL: body.URL,
+        redirectURL: body.url,
         visitHistory: [],
     });
+    const allUrls = await URL.find({})
     return res.render("home",{
         id:shortID,
+        urls: allUrls
     });
 };
 

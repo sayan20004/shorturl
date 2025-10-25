@@ -10,7 +10,7 @@ const { connectMongoDB } = require('./connect');
 
 // import routes
 const app = express();
-const PORT = 8001;
+const PORT = 8002;
 
 const urlRoute = require('./routes/url');
 // Import static router from "routes" folder "staticRouter.js" file

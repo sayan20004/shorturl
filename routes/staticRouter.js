@@ -1,5 +1,7 @@
 const express = require("express");
 const { route } = require("./url");
+// FIX: Import the URL model
+const URL = require("../models/url"); 
 //For Router
 const router = express.Router();
 
@@ -15,4 +17,3 @@ router.get("/signup",(req,res)=>{
 });
 
 module.exports= router;
-
